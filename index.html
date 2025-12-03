@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小红书敏感词检测工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 小红书敏感词检测工具</h1>
+            <p class="subtitle">检测您的文案是否包含违禁词、敏感词或限流词汇</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <label for="textInput">请输入您的文案内容（最多2000字）：</label>
+                <textarea 
+                    id="textInput" 
+                    placeholder="在此输入您要检测的文案..."
+                    maxlength="2000"
+                ></textarea>
+                <div class="char-count">
+                    <span id="charCount">0</span> / 2000 字
+                </div>
+            </div>
+
+            <div class="result-section">
+                <label for="resultOutput">检测结果（敏感词已高亮显示）：</label>
+                <div id="resultOutput" class="result-box">
+                    <p class="placeholder">检测结果将显示在这里...</p>
+                </div>
+                <div id="statistics" class="statistics"></div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="checkBtn" class="btn btn-primary">🔍 开始检测</button>
+            <button id="clearBtn" class="btn btn-secondary">🗑️ 清空输入</button>
+        </div>
+
+        <div class="legend">
+            <h3>违禁词分类说明：</h3>
+            <div class="legend-items">
+                <span class="legend-item absolute"><span class="color-box"></span>绝对化用语</span>
+                <span class="legend-item authority"><span class="color-box"></span>权威性词汇</span>
+                <span class="legend-item promise"><span class="color-box"></span>虚假承诺</span>
+                <span class="legend-item medical"><span class="color-box"></span>医疗功效夸大</span>
+                <span class="legend-item other"><span class="color-box"></span>其他违禁词</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
